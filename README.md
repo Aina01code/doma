@@ -1,37 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GreenScape Landscaping Services
 
-## Getting Started
+A single-page landscaping services website built with Next.js App Router, React, TypeScript and Tailwind CSS 4.
 
-First, run the development server:
+## Development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Enquiry form configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form sends enquiries through [Resend](https://resend.com). Configure these server-only environment variables locally in your environment file and in the Vercel project before enabling live enquiries:
 
-## Learn More
+- `RESEND_API_KEY`: Resend API key.
+- `CONTACT_TO_EMAIL`: verified business inbox that should receive enquiries.
+- `CONTACT_FROM_EMAIL`: sender address on a domain verified with Resend.
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example` for the variable names. Do not commit environment files or real credentials.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When the variables are not configured, the form displays a clear message that the enquiry has not been sent. It never shows a false success confirmation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checks
 
-## Deploy on Vercel
+```bash
+npm run lint
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content that must be confirmed before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# doma
+The previous sample phone number, street address, experience and project counts, reviews, ratings, award and social links have been removed because they were not verified in the repository. Add real business contact details, service area, approved project photography, verified testimonials and social profiles only after the business owner confirms them.
